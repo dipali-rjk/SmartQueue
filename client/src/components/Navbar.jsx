@@ -44,7 +44,10 @@ export default function Navbar() {
         ]
       : []),
     ...(user && ["staff", "admin"].includes(user.role)
-      ? [{ to: "/staff", label: "Staff Desk", icon: UserCheck }]
+      ? [
+          { to: "/staff", label: "Staff Desk", icon: UserCheck },
+          { to: "/poster", label: "QR Poster" },
+        ]
       : []),
     ...(user && user.role === "admin"
       ? [{ to: "/admin", label: "Admin Panel", icon: ShieldCheck }]

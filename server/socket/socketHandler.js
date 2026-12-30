@@ -6,7 +6,18 @@ let ioInstance = null;
 export const initSocket = (httpServer, clientUrl) => {
   ioInstance = new Server(httpServer, {
     cors: {
-      origin: clientUrl || "http://localhost:5173",
+      origin: (origin, callback) => {
+        if (
+          !origin ||
+          origin === (clientUrl || "http://localhost:5173") ||
+          origin.endsWith(".onrender.com") ||
+          (process.env.NODE_ENV === "development" &&
+            /^http:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(origin))
+        ) {
+          return callback(null, true);
+        }
+        return callback(new Error("Not allowed by Socket CORS"));
+      },
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
       credentials: true,
     },

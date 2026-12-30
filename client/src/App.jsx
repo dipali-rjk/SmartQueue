@@ -11,6 +11,7 @@ import QueueStatus from "./pages/QueueStatus";
 import TVDisplay from "./pages/TVDisplay";
 import StaffDashboard from "./pages/StaffDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import HospitalQRPoster from "./pages/HospitalQRPoster";
 
 export default function App() {
   return (
@@ -53,6 +54,14 @@ export default function App() {
               element={
                 <ProtectedRoute allowedRoles={["admin"]}>
                   <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/poster"
+              element={
+                <ProtectedRoute allowedRoles={["staff", "admin"]}>
+                  <HospitalQRPoster />
                 </ProtectedRoute>
               }
             />

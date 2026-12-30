@@ -69,7 +69,7 @@ export const seedInitialData = async () => {
     const admin = await User.create({
       name: "System Admin",
       email: "admin@smartqueue.com",
-      password: "password123",
+      password: process.env.SEED_PASSWORD || "password123",
       phone: "+91 98765 00001",
       role: "admin",
     });
@@ -77,7 +77,7 @@ export const seedInitialData = async () => {
     const staff = await User.create({
       name: "Dr. Ananya Desk (Staff)",
       email: "staff@smartqueue.com",
-      password: "password123",
+      password: process.env.SEED_PASSWORD || "password123",
       phone: "+91 98765 00002",
       role: "staff",
       assignedService: services[0]._id,
@@ -86,7 +86,7 @@ export const seedInitialData = async () => {
     const patient1 = await User.create({
       name: "Rahul Verma",
       email: "user@smartqueue.com",
-      password: "password123",
+      password: process.env.SEED_PASSWORD || "password123",
       phone: "+91 98765 00003",
       role: "user",
     });
@@ -94,7 +94,7 @@ export const seedInitialData = async () => {
     const patient2 = await User.create({
       name: "Sneha Patel",
       email: "sneha@smartqueue.com",
-      password: "password123",
+      password: process.env.SEED_PASSWORD || "password123",
       phone: "+91 98765 00004",
       role: "user",
     });
@@ -139,7 +139,7 @@ export const seedInitialData = async () => {
     }
 
     console.log(
-      `Seeded Admin (${admin.email}), Staff (${staff.email}), User (${patient1.email}) — password: password123`
+      `Seeded Admin (${admin.email}), Staff (${staff.email}), User (${patient1.email})`
     );
   }
 };

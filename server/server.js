@@ -22,19 +22,31 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 const app = express();
 const httpServer = http.createServer(app);
 
+const allowedOrigins = [
+  process.env.CLIENT_URL || "http://localhost:5173",
+  "http://localhost:5173",
+];
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith(".onrender.com") ||
+        (process.env.NODE_ENV === "development" &&
+          /^http:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(origin))
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   })
 );
 app.use(express.json());
 
 initSocket(httpServer, process.env.CLIENT_URL || "http://localhost:5173");
-
-app.get("/", (req, res) => {
-  res.send("Welcome to SmartQueue API!");
-});
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
@@ -50,6 +62,12 @@ app.use("/api/appointments", appointmentRoutes);
 app.use("/api/queue", queueRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/admin", adminRoutes);
+
+const clientDist = path.join(__dirname, "../client/dist");
+app.use(express.static(clientDist));
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.join(clientDist, "index.html"));
+});
 
 const startServer = async () => {
   try {
